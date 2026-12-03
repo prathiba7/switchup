@@ -14,7 +14,7 @@ export function StatusBoard({ applications }: {
     applications:Application[]
 }) {
     return (
-        <div>
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5'>
             {COLUMNS.map((col) => {
                 const items = applications.filter((a) => a.status === col.status);
                 return (

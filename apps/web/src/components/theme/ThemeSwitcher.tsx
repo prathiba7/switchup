@@ -7,6 +7,7 @@ import { cn } from '@//lib/cn'
 
 const SWATCH: Record<Brand, string> = {
     indigo: 'oklch(0.55 0.2 277)',
+     violet: 'oklch(0.55 0.2 295)',
   teal: 'oklch(0.55 0.2 190)',
   rose: 'oklch(0.55 0.2 10)',
   amber: 'oklch(0.55 0.2 60)',

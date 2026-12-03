@@ -1,5 +1,5 @@
 export const MODES = ['light', 'dark', 'system'] as const;
-export const BRANDS = ['indigo', 'teal', 'rose', 'amber'] as const;
+export const BRANDS = ['indigo', 'teal', 'rose', 'amber','violet'] as const;
 export type Mode = (typeof MODES)[number];
 export type Brand = (typeof BRANDS)[number];
 

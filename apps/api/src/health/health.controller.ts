@@ -1,4 +1,5 @@
 import { Get, Controller } from '@nestjs/common'
+import { uptime } from 'process';
 
 @Controller('health')
 export class HealthController {
@@ -10,7 +11,8 @@ export class HealthController {
       status: 'ok',
       service: 'switchup-api',
       version: process.env.npm_package_version ?? 'dev',
-      time: new Date().toISOString(),
+    time: new Date().toISOString(),
+      uptime: process.uptime()
     };
   }
 }
