@@ -1,0 +1,15 @@
+# Render Blueprint: describes the API service so Render can create it for you.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: switchup-api
+    runtime: node
+    plan: free
+    buildCommand: npx pnpm@12 install --frozen-lockfile && npx pnpm@12 --filter api build
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: WEB_ORIGIN
+        sync: false # Render asks you for this value (your Vercel URL)
