@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule, ObserveInstrument } from './app.module.js';
+import { AppModule} from './app.module.js';
 
 try {
   process.loadEnvFile()
@@ -7,9 +7,7 @@ try {
   
 }
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
-    instrument: ObserveInstrument,
-  });
+  const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api');
    const origins = (process.env.WEB_ORIGIN ?? 'http://localhost:3000')
     .split(',')
