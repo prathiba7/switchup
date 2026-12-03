@@ -1,0 +1,15 @@
+{
+  "name": "switchup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SwitchUp: AI-powered job application tracker",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter web --filter api run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm --filter api run test && pnpm --filter api run test:e2e",
+    "lint": "pnpm --filter web run lint"
+  }
+}

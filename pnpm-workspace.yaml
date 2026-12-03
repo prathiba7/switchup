@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+
+# pnpm asks before letting packages run install scripts. These two aren't needed.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
