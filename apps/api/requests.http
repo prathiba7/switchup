@@ -1,0 +1,34 @@
+@api = http://localhost:4000/api
+
+### List applications
+GET {{api}}/applications
+
+### Create an application
+# @name created
+POST {{api}}/applications
+Content-Type: application/json
+
+{
+  "company": "N26",
+  "role": "Frontend Engineer",
+  "city": "Berlin",
+  "url": "https://n26.com/en/careers"
+}
+
+### Get the one we just created
+GET {{api}}/applications/{{created.response.body.id}}
+
+### Move it to Applied
+PATCH {{api}}/applications/{{created.response.body.id}}
+Content-Type: application/json
+
+{ "status": "APPLIED", "appliedAt": "2026-12-03" }
+
+### Validation error (expect 400)
+POST {{api}}/applications
+Content-Type: application/json
+
+{ "company": "", "city": "Berlin", "url": "n26.com" }
+
+### Delete it (expect 204)
+DELETE {{api}}/applications/{{created.response.body.id}}
